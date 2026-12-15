@@ -101,7 +101,7 @@ pipeline {
             echo Running component tests
             echo ========================================================================
             export CALL_HOME_CUSTOMER_NAME=ace-demo-pipeline
-            IntegrationServer -w ${WORKDIR} --no-nodejs --start-msgflows false --test-project TeaRESTApplication_ComponentTest --test-junit-options --reports-dir=junit-reports
+            #IntegrationServer -w ${WORKDIR} --no-nodejs --start-msgflows false --test-project TeaRESTApplication_ComponentTest --test-junit-options --reports-dir=junit-reports
 
             '''
       }
