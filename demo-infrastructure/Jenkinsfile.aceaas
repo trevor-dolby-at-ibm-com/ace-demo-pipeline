@@ -1,4 +1,5 @@
 pipeline {
+    /* The "docker" agent requires the "Docker Pipeline" plugin to be installed */
   agent { docker { 
     /* See README-jenkins.md for image discussion */
     image 'cp.icr.io/cp/appc/ace:13.0.4.0-r1'
