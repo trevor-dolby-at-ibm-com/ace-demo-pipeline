@@ -2,8 +2,8 @@ pipeline {
     /* The "docker" agent requires the "Docker Pipeline" plugin to be installed */
   agent { docker { 
     /* See README-jenkins.md for image discussion */
-    image 'cp.icr.io/cp/appc/ace:13.0.4.0-r1'
-    /* image 'ace-minimal-build:13.0.4.0-alpine' */
+    image 'cp.icr.io/cp/appc/ace:13.0.9.0-r1'
+    /* image 'ace-minimal-build:13.0.9.0-alpine' */
     args '-e LICENSE=accept --entrypoint ""'
   } }
   parameters {
@@ -15,7 +15,7 @@ pipeline {
     string(name: 'portNumber',   defaultValue: '32459', description: 'JDBC database port')
     string(name: 'deployPrefix',   defaultValue: 'tdolby', description: 'ACEaaS artifact prefix')
     /* Could put the endpoint in as a credential, but it's not really secret . . . */
-    string(name: 'APPCON_ENDPOINT',   defaultValue: 'api.p-vir-c1.appconnect.automation.ibm.com', description: 'ACEaaS endpoint hostname')
+    string(name: 'APPCON_ENDPOINT',   defaultValue: 'api.a-vir-c1.appconnect.ipaas.automation.ibm.com', description: 'ACEaaS endpoint hostname')
     booleanParam(name: 'DEPLOY_CONFIGURATION', defaultValue: false, description: 'Create policies, runtime, etc')
   }
   stages {
